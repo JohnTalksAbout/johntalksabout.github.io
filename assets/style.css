@@ -271,9 +271,12 @@ h1{font-size:7.35vw}
 .joinbtn{font-size:0;gap:0;height:2.4rem;width:2.6rem;padding:0}
 .joinbtn .icon{width:1.15rem;height:1.15rem}
 .burger{width:1.75rem}
-.hero{background:#102019}
-.backdrop{height:clamp(21rem,84vw,29rem);object-position:95% top}
-.hero:after{height:calc(clamp(21rem,84vw,29rem) + 1px);background:linear-gradient(to top,#102019 1%,rgba(16,32,25,.82) 13%,rgba(16,32,25,.24) 42%,transparent 62%),linear-gradient(to right,#0c1c1480,transparent 68%)}
+/* Keep the zooming portrait inside the fixed lower edge of the fade. */
+.hero{--portrait-height:clamp(21rem,84vw,29rem);background:#102019}
+.portrait-frame{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.portrait-frame,.backdrop{height:var(--portrait-height)}
+.backdrop{object-position:95% top}
+.hero:after{height:calc(var(--portrait-height) + 1px);background:linear-gradient(to top,#102019 1%,rgba(16,32,25,.82) 13%,rgba(16,32,25,.24) 42%,transparent 62%),linear-gradient(to right,#0c1c1480,transparent 68%)}
 .hero-inner{padding:clamp(13.35rem,54vw,20.5rem) 0 2.15rem;display:block;min-height:0}
 .lead{width:100%}
 .location{font-size:.72rem;letter-spacing:.11em;gap:.48rem}

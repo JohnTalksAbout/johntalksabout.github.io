@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | John Talks About</title>
-<meta name="description" content="Page not found.">
-<meta name="robots" content="noindex">
+<meta name="description" content="Find the Friday letter, the quiz and the latest videos from John Talks About.">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://www.johntalksabout.com/404.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="John Talks About">
 <meta property="og:title" content="Page not found | John Talks About">
-<meta property="og:description" content="Page not found.">
+<meta property="og:description" content="Find the Friday letter, the quiz and the latest videos from John Talks About.">
 <meta property="og:url" content="https://www.johntalksabout.com/404.html">
 <meta property="og:image" content="https://www.johntalksabout.com/assets/john-talks-about-sunrise.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,38 +19,56 @@
 <meta property="og:image:alt" content="John in Bali beside the words “We left the UK. Now what?” and the John Talks About sunrise.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Page not found | John Talks About">
-<meta name="twitter:description" content="Page not found.">
+<meta name="twitter:description" content="Find the Friday letter, the quiz and the latest videos from John Talks About.">
 <meta name="twitter:image" content="https://www.johntalksabout.com/assets/john-talks-about-sunrise.jpg">
 <meta name="twitter:image:alt" content="John in Bali beside the words “We left the UK. Now what?” and the John Talks About sunrise.">
-<meta name="theme-color" content="#1C1C1E">
-<link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png?v=sunrise">
+<meta name="theme-color" content="#faf9f5">
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v=sunrise">
-<link rel="preload" href="/assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/sun.svg">
+<link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/letters.css">
+<script defer src="/assets/navigation.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-row">
-  <a class="brand" href="/"><img src="/assets/john-small.jpg" width="64" height="64" alt="">John Talks About</a>
-  <nav class="site-nav" aria-label="Main"><a href="/subscribe/">Newsletter</a><a href="/could-you-leave/">Quiz</a><a href="/#podcast">Podcast</a><a href="/work-with-me/">Work With Me</a><a class="nav-cta" href="https://www.patreon.com/cw/JohnTalksAbout" target="_blank" rel="noopener">Patreon</a></nav>
+<body id="top" class="letter-page">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols"><defs>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.8"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="1.4" y="4.5" width="21.2" height="15" rx="4.5"/><path fill="currentColor" stroke="none" d="M10 8.6v6.8l6-3.4Z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.75" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.3" y="1.5" width="7.4" height="13.2" rx="3.7"/><path d="M4.5 10.5a7.5 7.5 0 0 0 15 0M12 18v4m-4 0h8"/></symbol>
+<symbol id="i-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.3"/><ellipse cx="12" cy="12" rx="4.6" ry="10.3"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4.3a1.1 1.1 0 0 1 1.7-1l12 7.7a1.19 1.19 0 0 1 0 2l-12 7.65a1.1 1.1 0 0 1-1.7-1z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-ear" viewBox="0 0 24 24"><path d="M2 16v-4a10 10 0 0 1 20 0v4"/><rect x="2" y="12" width="5" height="9" rx="2"/><rect x="17" y="12" width="5" height="9" rx="2"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.6.8c1.5-1.1 2.6 1.5 2.6 3.3v4.2l8.8 5.9v2.2l-9-3.1-.7 6.6L17 22v1.5l-5-1.2-5 1.2V22l3.7-2.1-.7-6.6-9 3.1v-2.2l8.8-5.9V4.1c0-1.2.7-2.7 1.8-3.3Z"/></symbol>
+</defs></svg>
+<a class="sr skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="/"><img src="/assets/sun.svg" width="45" height="40" alt="">John Talks About</a>
+<nav id="nav" aria-label="Main"><a href="/#videos">Videos</a><a href="/#podcast">Podcast</a><a href="/#story">Our story</a><a href="/could-you-leave/">Quiz</a><a href="/#guides">Guides</a><a href="/work-with-me/">Work with me</a></nav>
+<a class="button ink joinbtn" aria-label="Join the newsletter" href="/#letter"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Join the newsletter</a><button class="burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
 </div></header>
-<main id="main">
-<div class="page"><div class="wrap"><div class="narrow">
-  <div class="kicker">404</div>
-  <h1 class="page-h1">That page is not here.</h1>
-  <p class="lead">It may have moved. <a class="textlink" href="/">Start at the front page</a>, or <a class="textlink" href="/could-you-leave/">take the quiz</a>.</p>
-</div></div></div>
+<main id="main" class="wrap">
+
+<section class="letter-feature">
+<div class="letter-main">
+<div class="eyebrow">404 · Page not found</div>
+<h1>Wrong <em>turn?</em></h1>
+<p>This link may be out of date. Head back to the homepage for my latest videos, the podcast and our story.</p>
+<div class="cta-set"><a class="button orange" href="/">Back to the homepage</a><a class="button fine" href="/subscribe/">Get the Friday letter</a></div>
+<p class="note">Could you leave the UK? <a class="link" href="/could-you-leave/">Take the quiz</a></p>
+</div>
+<figure class="letter-pic"><img src="/assets/ubud.webp" alt="Yvonne walking between market stalls in Ubud, Bali" style="object-position:50% 16%">
+<figcaption><em>Ubud, Bali</em><a href="/#journey" class="link">Explore our photo album</a></figcaption></figure>
+</section>
 </main>
-<footer class="site-foot"><div class="wrap">
-  <div class="foot-grid">
-    <div><div class="foot-brand">John Talks About</div><div class="foot-tag">Runway. Risk. Reality.</div><div class="foot-tag"><a class="textlink" href="mailto:john@johntalksabout.com">john@johntalksabout.com</a></div></div>
-    <div class="foot-col"><div class="label">The site</div><a href="/subscribe/">Friday letter</a><a href="/could-you-leave/">Could You Leave quiz</a><a href="/#podcast">Second Wind podcast</a><a href="/work-with-me/">One to one calls</a></div>
-    <div class="foot-col"><div class="label">Elsewhere</div><a href="https://youtube.com/@JohnTalksUK" target="_blank" rel="noopener">YouTube</a><a href="https://www.patreon.com/cw/JohnTalksAbout" target="_blank" rel="noopener">Patreon</a><a href="https://instagram.com/johntalksabout" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61595739610836" target="_blank" rel="noopener">Facebook</a><a href="https://open.spotify.com/show/033ft6zJkqmsLYIiyQBE3k" target="_blank" rel="noopener">Spotify</a></div>
-  </div>
-  <div class="foot-fine"><span>My own experience and my own numbers. Not financial advice.</span><span>© 2026 John Talks About</span></div>
+<footer class="dark"><div class="wrap"><div class="end"><a class="logo" href="/"><img src="/assets/sun.svg" width="45" height="40" alt="">John Talks About</a><div class="social">
+<a href="https://www.youtube.com/@JohnTalksUK">YouTube</a><a href="https://instagram.com/johntalksabout">Instagram</a><a href="https://www.facebook.com/profile.php?id=61595739610836">Facebook</a><a href="https://www.patreon.com/cw/JohnTalksAbout">Patreon</a><a href="mailto:john@johntalksabout.com">Email</a></div></div>
+<div class="smallprint"><span>© 2026 John Talks About</span><span>My experience and my own numbers. Nothing here is financial advice.</span></div>
 </div></footer>
-<script src="/assets/site.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eed4760fbddf49f697b73f5e62de4ad8"}'></script><!-- End Cloudflare Web Analytics -->
-</body>
-</html>
+</body></html>

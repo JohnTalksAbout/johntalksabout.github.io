@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/john-bali.webp" as="image">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=flight2">
 <link rel="stylesheet" href="/assets/letters.css">
 <script defer src="/assets/audience.js"></script>
 <script defer src="/assets/signup.js"></script>
@@ -38,7 +38,7 @@
 <script defer src="/assets/questions.js"></script>
 <script defer src="/assets/location.js"></script>
 <script defer src="/assets/journey.js"></script>
-<script defer src="/assets/homepage.js"></script>
+<script defer src="/assets/homepage.js?v=flight2"></script>
 <script defer src="/assets/album.js"></script>
 <script defer src="/assets/readiness.js"></script>
 <script defer src="/assets/contact.js"></script>
@@ -73,9 +73,11 @@
 <div class="lead">
 <div class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="place">On the road</span><i></i><time id="clock"></time></div>
 <h1 id="headline">We left the UK.<br><em>Now what?</em><span class="trail" aria-hidden="true">
-<svg viewBox="0 0 192 82"><defs><mask id="reveal"><path d="M3 52C57 96 125 46 99 28C76 13 62 83 159 23" fill="none" stroke="white" stroke-width="5" pathLength="1"/></mask></defs>
-<path d="M3 52C57 96 125 46 99 28C76 13 62 83 159 23" mask="url(#reveal)" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-dasharray="5 6"/>
-<use href="#i-plane" x="156" y="0" width="33" height="33" transform="rotate(55 172 16)"/></svg></span></h1>
+<svg viewBox="-5 -4 200 100" focusable="false">
+<path id="flight-route" d="M3 52C57 96 125 46 99 28C76 13 62 83 159 23" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-dasharray="5 6"/>
+<g id="flight-plane" transform="translate(159 23) rotate(58.26)">
+<path fill="currentColor" transform="scale(1.36) translate(-12 -22.3)" d="M11.6.8c1.5-1.1 2.6 1.5 2.6 3.3v4.2l8.8 5.9v2.2l-9-3.1-.7 6.6L17 22v1.5l-5-1.2-5 1.2V22l3.7-2.1-.7-6.6-9 3.1v-2.2l8.8-5.9V4.1c0-1.2.7-2.7 1.8-3.3Z"/>
+</g></svg></span></h1>
 <p id="pitch">I’m John. My wife Yvonne and I left with a suitcase each and no salary. Every Friday, I write about what life abroad costs and how we pay for it.</p>
 <form data-placement="hero" class="signup" action="https://www.aweber.com/scripts/addlead.pl" method="post"><input type="hidden" name="meta_web_form_id" value="1048109014"><input type="hidden" name="listname" value="awlist6916238"><input type="hidden" name="redirect" value="https://www.johntalksabout.com/check-email"><input type="hidden" name="meta_redirect_onlist" value="https://www.johntalksabout.com/check-email"><input type="hidden" name="meta_adtracking" value="Subscribe_Page_Form"><input type="hidden" name="meta_message" value="1"><input type="hidden" name="meta_required" value="name,email">
 <label class="namefield"><span class="sr">First name</span><input name="name" type="text" required maxlength="64" pattern=".*\S.*" autocomplete="given-name" placeholder="First name"></label><label class="emailfield"><span class="sr">Email address</span><input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Email address"></label>

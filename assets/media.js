@@ -73,5 +73,6 @@ const media = {
       "url": "https://anchor.fm/s/112867974/podcast/play/124803457/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-27%2F0f0424dd-d7dc-9ca5-0d96-4057426507f7.mp3",
       "apple": "https://podcasts.apple.com/gb/podcast/the-fine-line-between-rest-and-drift/id1896755899?i=1000786254937"
     }
-  ]
+  ],
+  "episodeCount": 28
 };

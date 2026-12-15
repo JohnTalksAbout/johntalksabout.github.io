@@ -28,20 +28,21 @@
 <link rel="icon" href="/assets/sun.svg">
 <link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/john-bali.webp" as="image">
-<link rel="stylesheet" href="/assets/style.css?v=portrait1">
+<link rel="preload" href="/assets/bali-mobile.webp" media="(max-width:760px)" as="image">
+<link rel="preload" href="/assets/john-bali.webp" media="(min-width:761px)" as="image">
+<link rel="stylesheet" href="/assets/style.css?v=dec16b">
 <link rel="stylesheet" href="/assets/letters.css">
-<script defer src="/assets/audience.js"></script>
-<script defer src="/assets/signup.js"></script>
+<script defer src="/assets/audience.js?v=dec16b"></script>
+<script defer src="/assets/signup.js?v=dec16b"></script>
 <script defer src="/assets/navigation.js"></script>
 <script defer src="/assets/media.js"></script>
 <script defer src="/assets/questions.js"></script>
 <script defer src="/assets/location.js"></script>
 <script defer src="/assets/journey.js"></script>
-<script defer src="/assets/homepage.js?v=flight2"></script>
+<script defer src="/assets/homepage.js?v=dec16b"></script>
 <script defer src="/assets/album.js"></script>
-<script defer src="/assets/readiness.js"></script>
-<script defer src="/assets/contact.js"></script>
+<script defer src="/assets/readiness.js?v=dec16b"></script>
+<script defer src="/assets/contact.js?v=dec16b"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols"><defs>
@@ -68,9 +69,10 @@
 </div></header>
 <main id="main">
 <section class="hero" id="letter" aria-labelledby="headline">
-<div class="portrait-frame">
+<picture class="portrait-frame">
+<source media="(max-width:760px)" srcset="/assets/bali-mobile.webp">
 <img alt="" src="/assets/john-bali.webp" class="backdrop" fetchpriority="high" width="1700" height="1084">
-</div>
+</picture>
 <div class="wrap hero-inner">
 <div class="lead">
 <div class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="place">On the road</span><i></i><time id="clock"></time></div>
@@ -84,13 +86,13 @@
 <form data-placement="hero" class="signup" action="https://www.aweber.com/scripts/addlead.pl" method="post"><input type="hidden" name="meta_web_form_id" value="1048109014"><input type="hidden" name="listname" value="awlist6916238"><input type="hidden" name="redirect" value="https://www.johntalksabout.com/check-email"><input type="hidden" name="meta_redirect_onlist" value="https://www.johntalksabout.com/check-email"><input type="hidden" name="meta_adtracking" value="Subscribe_Page_Form"><input type="hidden" name="meta_message" value="1"><input type="hidden" name="meta_required" value="name,email">
 <label class="namefield"><span class="sr">First name</span><input name="name" type="text" required maxlength="64" pattern=".*\S.*" autocomplete="given-name" placeholder="First name"></label><label class="emailfield"><span class="sr">Email address</span><input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Email address"></label>
 <button type="submit" class="button orange">Get the Friday letter</button></form>
-<div class="note"><span>Free every Friday. Unsubscribe anytime.</span><button class="link" data-sample>Read a sample</button></div>
+<div class="note"><span>Free every Friday. Unsubscribe anytime. <a class="privacy-link" href="/privacy/" target="_blank" rel="noopener">Privacy</a></span><button class="link" data-sample>Read a sample</button></div>
 </div>
 <button class="movie" data-film aria-label="Play our 20-second photo story"><span class="circle"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span><span>Our story <small>0:20</small></span></button>
 </div></section>
 <div class="numbers" id="numbers"><div role="navigation" class="wrap stats" aria-label="John Talks About in numbers">
 <a href="#videos"><svg class="icon" aria-hidden="true"><use href="#i-yt"/></svg><span><b id="num-yt">21.8K</b>YouTube subscribers</span></a>
-<a href="#instagram"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg><span><b id="num-ig">9,000</b>Instagram followers</span></a>
+<a href="#instagram"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg><span><b id="num-ig">9K</b>Instagram followers</span></a>
 <a href="#letter"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span><b id="num-mail">392</b>Newsletter readers</span></a>
 <a href="#podcast"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span><b id="num-mic">28</b>Podcast episodes</span></a>
 <a href="#story"><svg class="icon" aria-hidden="true"><use href="#i-world"/></svg><span><b id="num-world">454</b>Days since we left the UK</span></a>
@@ -124,6 +126,20 @@
 <p>A £16 room makes a good video. Whether we can afford to keep doing this a year from now is a much longer conversation. That’s the one I have on Fridays.</p>
 <div class="storyactions"><button class="button ink" data-album><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="7" y="5" width="15" height="16" rx="2"/><path d="m7 16 5-5 4 4 2-2 4 4M4 18H2V2h15"/><circle cx="17.6" cy="9" r="1"/></svg>Open our photo album</button><button class="link" data-film>Watch the 20s story</button></div>
 </div></section>
+<section id="patreon" class="wrap club" aria-labelledby="club-title">
+  <div class="club-text">
+    <div class="eyebrow">On Patreon</div>
+    <h2 id="club-title">What did it <em>really cost?</em></h2>
+    <p>If you’ve ever watched one of my videos and wondered how Yvonne and I are paying for all this, I’ll show you the figures.</p>
+    <p>On Patreon I share what came in, what went out and how long our money will last. You get the bad months too. Members of The Room can join me for a live chat every month.</p>
+    <a class="button orange" target="_blank" rel="noopener" href="https://www.patreon.com/cw/JohnTalksAbout">Explore Patreon <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <figure class="receipt" aria-label="A real example from our Friday letter">
+    <figcaption>Bali <span>November 2026</span></figcaption>
+    <p>Daily living costs</p><strong>£56.97</strong><span>for the two of us</span>
+    <button type="button" data-sample data-november>Read the free breakdown <span aria-hidden="true">→</span></button>
+  </figure>
+</section>
 <section class="quiz" id="quiz"><div class="wrap quizrow">
 <div class="quizcopy"><div class="eyebrow">The quiz</div><h2>Could you <em>leave?</em></h2>
 <p>If the UK got cheaper tomorrow, would you still go? Twenty questions about money, family and the ordinary Tuesdays you’d be leaving behind. See your score straight away. Join my free Friday letter for your five topic scores and a next step for each.</p>
@@ -150,9 +166,9 @@
   <p>Maybe you’re ready to leave the UK and your other half isn’t quite there yet. Or you’ve already moved and it’s harder than you thought it would be.</p>
   <p>I was made redundant at 47. Yvonne and I left the UK with a suitcase each and no salary. I know what it’s like to wonder, “What if we get this wrong?”</p>
   <p>I’ve spoken with couples weighing up the move and people who’ve already left. Sometimes it helps to talk to someone who gets it.</p>
-  <p>If a call would help, we’ll arrange it by email. I usually set aside <strong>60 minutes</strong>.</p>
+  <p>I’m bringing back my <strong>paid 60-minute calls in January 2027</strong>. Tell me what’s on your mind and I’ll send you the price and available dates when bookings open. There’s no commitment.</p>
   <div class="signoff">
-    <span class="john-photo"><img src="/assets/john-bali.webp" alt="" loading="lazy" width="1700" height="1084"></span>
+    <span class="john-photo"><img src="/assets/bali-profile.webp" alt="" loading="lazy" width="300" height="191"></span>
     <div><span class="signed">John</span><a class="link" href="mailto:john@johntalksabout.com">john@johntalksabout.com</a></div>
   </div>
 </div>
@@ -161,17 +177,19 @@
   <svg class="mail-flight" viewBox="0 0 116 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path class="mail-path" stroke-dasharray="3.5 5" d="M3 32c12 26 44 27 51 8 6-16-17-17-14-1 3 18 32 12 44-6"/>
   <g class="mail-plane"><path d="m70 21 42-17-15 39-8-14z" fill="#ffddba"/><path d="M89 29 112 4 84 26l-1 13 8-7" fill="#fff4de"/><path d="m83 39 6-10"/></g></svg></div>
-  <form id="enquiry" method="post" action="mailto:john@johntalksabout.com" enctype="text/plain" aria-labelledby="write-heading" aria-describedby="contact-info">
+  <form id="enquiry" method="post" action="https://formsubmit.co/john@johntalksabout.com" aria-labelledby="write-heading" aria-describedby="contact-info">
+    <input type="hidden" name="_subject" value="John Talks About | January call enquiry">
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <label for="your-name">Your name</label>
     <input id="your-name" name="name" type="text" autocomplete="name" maxlength="90" required placeholder="First name is fine">
-    <label for="your-email">Reply email <span class="optional">(optional)</span></label>
-    <input id="your-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="If you’d like me to reply elsewhere">
+    <label for="your-email">Your email</label>
+    <input id="your-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="Where can I reply?">
     <label for="your-note">Tell me a little about your plans</label>
     <textarea id="your-note" name="message" rows="4" maxlength="2500" required placeholder="Where are you thinking of going? What’s the one thing you’d really like to talk through?"></textarea>
-    <div class="send-row"><button type="submit" class="button orange"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Open email app</button>
+    <div class="send-row"><button type="submit" class="button orange"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Send to John</button>
     <button type="button" class="link" id="copy-note">Copy message</button></div>
-    <small id="contact-info">You’ll review your email and press Send in your own app.</small>
-    <div id="contact-help" hidden>
+    <small id="contact-info">I’ll use these details to reply to you. Please leave out sensitive information. <a class="privacy-link" href="/privacy/" target="_blank" rel="noopener">Privacy</a></small>
+    <div id="contact-help" tabindex="-1" hidden>
       <p id="contact-status" role="status" aria-live="polite"></p>
       <a class="link" href="mailto:john@johntalksabout.com">john@johntalksabout.com</a>
       <textarea id="manual-note" aria-label="Full email text to copy" readonly hidden></textarea>
@@ -180,7 +198,7 @@
 </div>
 </section>
 </main>
-<footer class="dark"><div class="wrap"><div class="mailout"><div><h2>See you <em>Friday.</em></h2><p>One free letter a week. You can reply directly to me.</p></div><form data-placement="footer" class="signup" action="https://www.aweber.com/scripts/addlead.pl" method="post"><input type="hidden" name="meta_web_form_id" value="1048109014"><input type="hidden" name="listname" value="awlist6916238"><input type="hidden" name="redirect" value="https://www.johntalksabout.com/check-email"><input type="hidden" name="meta_redirect_onlist" value="https://www.johntalksabout.com/check-email"><input type="hidden" name="meta_adtracking" value="Subscribe_Page_Form"><input type="hidden" name="meta_message" value="1"><input type="hidden" name="meta_required" value="name,email">
+<footer class="dark"><div class="wrap"><div class="mailout"><div><h2>See you <em>Friday.</em></h2><p>One free letter a week. You can reply directly to me. <a class="privacy-link" href="/privacy/" target="_blank" rel="noopener">Privacy</a></p></div><form data-placement="footer" class="signup" action="https://www.aweber.com/scripts/addlead.pl" method="post"><input type="hidden" name="meta_web_form_id" value="1048109014"><input type="hidden" name="listname" value="awlist6916238"><input type="hidden" name="redirect" value="https://www.johntalksabout.com/check-email"><input type="hidden" name="meta_redirect_onlist" value="https://www.johntalksabout.com/check-email"><input type="hidden" name="meta_adtracking" value="Subscribe_Page_Form"><input type="hidden" name="meta_message" value="1"><input type="hidden" name="meta_required" value="name,email">
 <label class="namefield"><span class="sr">First name</span><input name="name" type="text" required maxlength="64" pattern=".*\S.*" autocomplete="given-name" placeholder="First name"></label><label class="emailfield"><span class="sr">Email address</span><input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Email address"></label>
 <button type="submit" class="button orange">Get the Friday letter</button></form></div>
 <section id="instagram" class="insta" aria-labelledby="ig-heading" tabindex="-1">
@@ -197,7 +215,7 @@
 </section>
 <div class="end"><a class="logo" href="#top"><img src="/assets/sun.svg" width="45" height="40" alt="">John Talks About</a><div class="social">
 <a href="https://www.youtube.com/@JohnTalksUK">YouTube</a><a href="https://instagram.com/johntalksabout">Instagram</a><a href="https://www.facebook.com/profile.php?id=61595739610836">Facebook</a><a href="https://www.patreon.com/cw/JohnTalksAbout">Patreon</a><a href="mailto:john@johntalksabout.com">Email</a></div></div>
-<div class="smallprint"><span>© 2026 John Talks About</span><span>My experience and my own numbers. Nothing here is financial advice.</span></div>
+<div class="smallprint"><span>© 2026 John Talks About &nbsp;·&nbsp; <a href="/privacy/">Privacy</a></span><span>My experience and my own numbers. Nothing here is financial advice.</span></div>
 </div></footer>
 <dialog id="sample" aria-labelledby="sample-title"><button class="close" data-close aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><article class="paper"><div class="eyebrow">The Friday letter · An excerpt</div><div id="issue"><h2 id="sample-title">How We Pay for This Life With No Salary</h2>
 <time datetime="2026-12-04">4 December 2026</time>
@@ -213,7 +231,7 @@
 </div><div class="sign">John</div>
 <div class="sample-cta"><b>Get the next letter on Friday</b><form data-placement="sample" class="signup" action="https://www.aweber.com/scripts/addlead.pl" method="post"><input type="hidden" name="meta_web_form_id" value="1048109014"><input type="hidden" name="listname" value="awlist6916238"><input type="hidden" name="redirect" value="https://www.johntalksabout.com/check-email"><input type="hidden" name="meta_redirect_onlist" value="https://www.johntalksabout.com/check-email"><input type="hidden" name="meta_adtracking" value="Subscribe_Page_Form"><input type="hidden" name="meta_message" value="1"><input type="hidden" name="meta_required" value="name,email">
 <label class="namefield"><span class="sr">First name</span><input name="name" type="text" required maxlength="64" pattern=".*\S.*" autocomplete="given-name" placeholder="First name"></label><label class="emailfield"><span class="sr">Email address</span><input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Email address"></label>
-<button type="submit" class="button orange">Get the Friday letter</button></form></div></article></dialog>
+<button type="submit" class="button orange">Get the Friday letter</button></form><p class="signup-note">Unsubscribe anytime. <a class="privacy-link" href="/privacy/" target="_blank" rel="noopener">Privacy</a></p></div></article></dialog>
 <template id="hmrc-issue"><h2 id="sample-title">I'll Never Satisfy Every Side of This</h2><time datetime="2026-12-11">11 December 2026</time><p>Hi all, John here.</p><p>On Monday I put out the video about leaving the UK tax system. It walks through the seven things Yvonne and I actually did after we got on the plane in September 2025, from ending the tenancy and sending HMRC the P85, to the split year return our accountant filed and what it all cost at the end. If you haven't seen it yet, the link is at the bottom of this letter.</p>
 <p>This week, though, I want to write less about the tax and more about what it's like to put a video like that out into the world. The comments have been fascinating. Some have been genuinely helpful, some have been kind, and a few have told me I've got it all wrong, often in the same thread and sometimes within an hour of each other.</p><p><a class="link" href="https://www.youtube.com/watch?v=UnhLe0IIlLc" target="_blank" rel="noopener">Watch the seven steps on YouTube</a></p></template>
 <dialog id="cinema" aria-labelledby="vid-title"><button class="close" data-close aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><div id="frame"></div><div class="details"><h3 id="vid-title"></h3><div class="related-links"><button id="related" class="link" hidden>Read the letter</button><a id="youtube-link" target="_blank" rel="noopener" class="link">Watch on YouTube</a></div></div></dialog>
@@ -233,7 +251,7 @@
 <dialog id="guide-modal" aria-labelledby="guide-title"><button class="close" data-close aria-label="Close guide"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
 <div class="paper"><div class="eyebrow">Free guide · 22 stays</div><h2 id="guide-title">Where We Stayed</h2>
 <p>Join my free Friday letter. Confirm your email and I’ll send you the Ko-fi link for our Southeast Asia guide. You can enter £0 for the free PDF.</p>
-<div id="guide-form"></div><p class="delivery">You can unsubscribe at any time.<br>Already a reader? <a href="https://ko-fi.com/s/415ab4e6c2" target="_blank" rel="noopener">Open the guide on Ko-fi</a></p>
+<div id="guide-form"></div><p class="delivery">You can unsubscribe at any time. <a class="privacy-link" href="/privacy/" target="_blank" rel="noopener">Privacy</a><br>Already a reader? <a href="https://ko-fi.com/s/415ab4e6c2" target="_blank" rel="noopener">Open the guide on Ko-fi</a></p>
 </div></dialog>
 <dialog id="questions" aria-label="Could you leave quiz"><button class="close" data-close aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><div class="qbody"></div></dialog>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eed4760fbddf49f697b73f5e62de4ad8"}'></script><!-- End Cloudflare Web Analytics -->

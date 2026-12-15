@@ -107,7 +107,7 @@ function renderQuiz(){
 }
 const CAT_LINES = {
   why:{
-    high:"You know why you are going, and it is not just escape. That is the foundation everything else sits on. You have got it.",
+    high:"You can put your finger on what you want from the move. Keep that answer handy for the days when you wonder what on earth you’ve done.",
     mid:"You have got a reason, but some of it is still away from rather than toward. Get clear on the difference before you move. The stuff you are running from tends to pack itself in your case.",
     low:"You want out more than you have worked out why. That is the most common starting point there is. Sit with the why before anything else. It changes every other answer."
   },
@@ -122,7 +122,7 @@ const CAT_LINES = {
     low:"You are hoping a move changes more than a move can change. Wherever you go, you go too. Be honest about what you are really hoping will shift."
   },
   money:{
-    high:"You know your number, you have tracked it, and you have stress tested a bad year. That is not a guess, that is a plan. This is the area most people fool themselves on. You have not.",
+    high:"You know what an ordinary month costs and you’ve worked out what happens in a bad year. That’s the bit I’d want to know before getting on the plane.",
     mid:"You half know the money. A ballpark, not a tracked figure. The gap between what you think you spend and what you actually spend is where leaving plans quietly fall apart. Close it.",
     low:"This is the I will figure it out somehow answer, and you know it. Money is the one area where hope is not a plan. Track what you actually spend for one month. It is the single most useful thing you can do."
   },
@@ -194,8 +194,12 @@ function showGate(overall){
   for(const name of ['name','email'])f.elements.namedItem(name).value='';
   signups.setup(f,'quiz');
   const submit=$('button',f);submit.textContent='Join free & unlock my results';
-  const status=make('p','gate-status','Already a reader? Use the email you signed up with. You can unsubscribe at any time.');
+  const status=make('span','','Already a reader? Use the email you signed up with. You can unsubscribe at any time.');
   status.setAttribute('role','status');
+  const privacy=make('a','privacy-link','Privacy');
+  privacy.href='/privacy/';privacy.target='_blank';privacy.rel='noopener';
+  const notice=make('p','gate-status');
+  notice.append(status,' ',privacy);
   f.addEventListener('submit',e=>{
     if(submit.disabled){e.preventDefault();return}
     if(!navigator.onLine){e.preventDefault();status.textContent='You’re offline. Reconnect and try again. Your score is still here.';return}
@@ -215,7 +219,7 @@ function showGate(overall){
       setTimeout(results,0);
     }
   });
-  panel.append(f,status);
+  panel.append(f,notice);
   const controls=make('div','qrow result-actions');controls.append(retryButton());
   qbody.replaceChildren(resultHeader(overall),intro,locked,panel,controls);
   launch.textContent='Unlock your results';focusStep();

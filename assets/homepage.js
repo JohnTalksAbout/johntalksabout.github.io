@@ -144,7 +144,7 @@ function openIssue(which){
   issue.innerHTML=(which==='hmrc')?$('#hmrc-issue').innerHTML:originalIssue;
   showDialog($('#sample'));
 }
-$$('[data-sample]').forEach(b=>b.onclick=()=>openIssue(entry));
+$$('[data-sample]').forEach(b=>b.onclick=()=>openIssue(b.hasAttribute('data-november')?'':entry));
 $('#related').onclick=()=>{
   const which=$('#related').dataset.issue;
   cinema.close();openIssue(which);
@@ -181,6 +181,9 @@ function watch(v){
   showDialog(cinema);
 }
 cinema.addEventListener('close',()=>$('#frame').replaceChildren());
+function renderVideos(){
+  const expanded=$('#more-videos').getAttribute('aria-expanded')==='true';
+  $('#grid').replaceChildren();
 media.videos.forEach((v,i)=>{
   const b=make('button','video');
   const cover=make('span','thumb');
@@ -190,9 +193,11 @@ media.videos.forEach((v,i)=>{
   if(v.length)cover.append(make('span','duration',v.length));
   const date=make('time','',formatDate(v.date));date.dateTime=v.date;
   b.append(cover,date,make('span','v-title',v.title));
-  b.onclick=()=>watch(v);b.hidden=i>2;
+  b.onclick=()=>watch(v);b.hidden=i>2&&!expanded;
   $('#grid').append(b);
 });
+}
+renderVideos();
 toggleMore($('#more-videos'),$('#grid'),icon('minus')+'Show fewer videos',icon('plus')+'Show more videos');
 
 let active=-1;
@@ -237,14 +242,19 @@ function playAudio(i){
   $('#pod-status').textContent='';
   audio.play().catch(err=>{if(err.name!=='AbortError')failed()});
 }
+function renderEpisodes(){
+  const expanded=$('#more-episodes').getAttribute('aria-expanded')==='true';
+  $('#episodes').replaceChildren();
 media.episodes.forEach((ep,i)=>{
   const b=make('button','episode');
   const span=make('span','circle'),text=make('span');
   text.append(make('strong','',ep.title),make('small','',formatDate(ep.date)+'  ·  '+duration(ep.duration)));
   b.append(span,text);
-  b.hidden=i>2;b.onclick=()=>playAudio(i);
+  b.hidden=i>2&&!expanded;b.onclick=()=>playAudio(i);
   $('#episodes').append(b);
 });
+}
+renderEpisodes();
 const rates=[1,1.25,1.5,1.75,2,.75];let speed=0;
 $('#speed').onclick=()=>{speed=(speed+1)%rates.length;audio.playbackRate=rates[speed];$('#speed').textContent=rates[speed]+'×'};
 playToggle.onclick=()=>playAudio(active);
@@ -314,3 +324,43 @@ if(motion.matches&&'IntersectionObserver' in window){
   }),{threshold:.09});
   $$('.sectionhead,.video,.pod-cover,.prints,.copy,.quizcopy,.airmail,.mailout').forEach(el=>io.observe(el));
 }
+
+// Show the bundled snapshot immediately. The independent public feed can advance each section.
+const feedURL='https://jta-media.john-aff.workers.dev/media.json';
+const showURL='https://podcasts.apple.com/gb/podcast/second-wind/id1896755899';
+let nextCheck=0;
+function refreshListings(){
+  if(document.hidden||Date.now()+1000<nextCheck)return;
+  nextCheck=Date.now()+900000;
+  const timeout=new AbortController(),stop=setTimeout(()=>timeout.abort(),9000);
+  fetch(feedURL,{credentials:'omit',referrerPolicy:'no-referrer',signal:timeout.signal})
+  .then(r=>{if(!r.ok)throw Error();return r.json()})
+  .then(data=>{
+    const valid=item=>item&&typeof item.title==='string'&&item.title.length<=400&&item.title.trim()&&/^\d{4}-\d\d-\d\d$/.test(item.date)&&Date.parse(item.date)<Date.now()+86400000;
+    const usable=(items,old,field,check)=>Array.isArray(items)&&items.length===old.length&&items.every(x=>valid(x)&&check(x))&&new Set(items.map(x=>x[field])).size===items.length&&items[0].date>=old[0].date;
+    const videos=data.videos;
+    if(usable(videos,media.videos,'id',x=>/^[a-zA-Z0-9_-]{11}$/.test(x.id)) &&
+      !$('#grid').contains(document.activeElement)&&!cinema.open&&videos.some((x,i)=>x.id!==media.videos[i].id||x.title!==media.videos[i].title)){
+      media.videos=videos.map(({title,date,id})=>{
+        const old=media.videos.find(x=>x.id===id);
+        return {...(old||{thumbnail:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}),title,date,id};
+      });
+      renderVideos();
+    }
+    const episodes=data.episodes;
+    if(active<0&&!$('#episodes').contains(document.activeElement)&&Number.isInteger(data.episodeCount)&&data.episodeCount>=media.episodeCount&&
+      usable(episodes,media.episodes,'url',x=>Number.isInteger(x.duration)&&x.duration>0&&/^https:\/\/(anchor\.fm|podcasters\.spotify\.com|creators\.spotify\.com|d3ctxlq1ktw2nl\.cloudfront\.net)\//.test(x.url))){
+      if(episodes.some((x,i)=>x.url!==media.episodes[i].url||x.title!==media.episodes[i].title)){
+        media.episodes=episodes.map(({url,title,date,duration})=>({url,title,date,duration,apple:media.episodes.find(x=>x.url===url)?.apple||showURL}));
+        renderEpisodes();
+      }
+      if(data.episodeCount!==media.episodeCount){
+        media.episodeCount=data.episodeCount;
+        $('#num-mic').firstChild.data=String(data.episodeCount);
+      }
+    }
+  }).catch(()=>{nextCheck=Date.now()+60000}).finally(()=>clearTimeout(stop));
+}
+refreshListings();
+setInterval(refreshListings,60000);
+document.addEventListener('visibilitychange',refreshListings);

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listen to Second Wind | John Talks About</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://www.johntalksabout.com/">
+<meta property="og:title" content="Listen to Second Wind | John Talks About">
+<meta property="og:image" content="https://www.johntalksabout.com/assets/john-talks-about-sunrise.jpg">
+<link rel="icon" href="/assets/sun.svg">
+<script>
+const next=new URL('/#podcast',location.origin);
+const fromLink=new URLSearchParams(location.search);
+for(const key of ['src','utm_source','utm_campaign','utm_medium','from']){
+  const value=fromLink.get(key);
+  if(value&&/^[a-zA-Z0-9_-]{1,70}$/.test(value))next.searchParams.set(key,value);
+}
+location.replace(next.href);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/#podcast"></noscript>
+</head><body><a href="/#podcast">Listen to Second Wind</a></body></html>

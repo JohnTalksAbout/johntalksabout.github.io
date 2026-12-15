@@ -2,62 +2,72 @@
 (() => {
   const form=document.getElementById('enquiry');
   if(!form)return;
-  const field=name=>form.elements.namedItem(name);
-  const name=field('name'),email=field('email'),message=field('message');
-  const help=document.getElementById('contact-help'),status=document.getElementById('contact-status');
+  const field=k=>form.elements.namedItem(k);
+  const name=field('name'),email=field('email'),note=field('message');
   const copy=document.getElementById('copy-note'),manual=document.getElementById('manual-note');
-  const recipient='john@johntalksabout.com';
-  const subject='Work with me | A chat about life abroad';
-
-  // Only compose on the reader's device. The mail client handles the actual send.
-  function draft(){
-    const text=message.value.trim().replace(/\r?\n/g,'\r\n');
-    const signature=[name.value.trim(),email.value.trim()].filter(Boolean).join('\r\n');
-    return 'Hi John,\r\n\r\n'+text+'\r\n\r\n'+signature;
+  const help=document.getElementById('contact-help'),status=document.getElementById('contact-status');
+  const submit=form.querySelector('button[type=submit]');
+  const fields=[name,email,note];
+  const caption=submit.innerHTML;
+  let pending=false;
+  function show(text,sent=false){
+    help.classList.toggle('sent',sent);
+    help.hidden=false;status.textContent=text;
   }
-  function showHelp(text){
-    help.hidden=false;
-    status.textContent=text;
-  }
-  function validate(){
+  function draft(){return 'Hi John,\n\n'+note.value.trim()+'\n\n'+name.value.trim()+'\n'+email.value.trim()}
+  function valid(){
     name.setCustomValidity(name.value.trim()?'':'Please enter your name.');
-    message.setCustomValidity(message.value.trim()?'':'What would you like to talk about?');
+    note.setCustomValidity(note.value.trim()?'':'Please tell me a little about your plans.');
     return form.reportValidity();
   }
-  for(const input of [name,email,message]){
-    input.addEventListener('input',()=>{
-      input.setCustomValidity('');
-      help.hidden=true;
-      manual.hidden=true;
-      manual.value='';
-      copy.textContent='Copy message';
-    });
-  }
-  form.addEventListener('submit',e=>{
+  fields.forEach(f=>f.addEventListener('input',()=>{
+    f.setCustomValidity('');help.hidden=manual.hidden=true;manual.value='';copy.textContent='Copy message';
+  }));
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
-    if(!validate())return;
-    const url='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft());
-    manual.hidden=true;
-    if(url.length>1900){
-      showHelp('Your note may be too long for some email apps. Copy the full message and paste it into an email to John.');
-      manual.value=draft();manual.hidden=false;
-      return;
+    if(pending||!valid()||field('_honey').value)return;
+    if(!navigator.onLine){show('You’re offline. Your message is still here. Reconnect to send it or copy it to email me later.');return}
+    const packet={name:name.value.trim(),email:email.value.trim(),message:note.value.trim(),
+      _subject:field('_subject').value,_honey:'',_url:location.origin+location.pathname};
+    pending=submit.disabled=copy.disabled=true;
+    fields.forEach(f=>f.readOnly=true);
+    manual.hidden=true;manual.value='';
+    submit.textContent='Sending…';form.setAttribute('aria-busy','true');
+    show('Sending your note to John…');
+    const controller=new AbortController();
+    const slow=setTimeout(()=>show('Still sending. This can take a minute. Please keep this page open.'),6500);
+    const stop=setTimeout(()=>controller.abort(),125000);
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/john@johntalksabout.com',{
+        method:'POST',credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin',
+        headers:{'Content-Type':'application/json',Accept:'application/json'},
+        signal:controller.signal,body:JSON.stringify(packet)
+      });
+      if(!r.ok)throw Error();
+      const result=await r.json();
+      if(!(result.success===true||result.success==='true')||/activat|verif|captcha/i.test(result.message||''))throw Error();
+      form.reset();copy.textContent='Copy message';
+      show('Thanks, '+packet.name+'. Your message has been sent to John. You haven’t booked a call or joined a mailing list.',true);
+    }catch{
+      show('I couldn’t confirm delivery. Your note is still here. Copy it and email me directly if you need to.');
+    }finally{
+      clearTimeout(slow);clearTimeout(stop);
+      fields.forEach(f=>f.readOnly=false);pending=submit.disabled=copy.disabled=false;
+      form.removeAttribute('aria-busy');submit.innerHTML=caption;
+      if(form.contains(document.activeElement)||document.activeElement===document.body)help.focus({preventScroll:true});
     }
-    showHelp('Press Send in your email app to finish. If it didn’t open, copy your message and email it to John.');
-    window.location.href=url;
   });
   copy.addEventListener('click',async()=>{
-    if(!validate())return;
-    const text=draft();
+    if(pending||!note.value.trim()){if(!pending)note.focus();return}
+    const message=draft();
     try{
-      await navigator.clipboard.writeText(text);
-      if(draft()!==text)return;
-      copy.textContent='Copied';
-      manual.hidden=true;
-      showHelp('Message copied. Paste it into your email and send it to John.');
+      await navigator.clipboard.writeText(message);
+      if(pending||draft()!==message)return;
+      copy.textContent='Copied';manual.hidden=true;
+      show('Message copied. Paste it into your email and send it to John.');
     }catch{
-      showHelp('Copy this text and paste it into an email to John.');
-      manual.value=text;manual.hidden=false;manual.focus();manual.select();
+      show('Select and copy your message, then paste it into your email.');
+      manual.value=message;manual.hidden=false;manual.focus();manual.select();
     }
   });
 })();

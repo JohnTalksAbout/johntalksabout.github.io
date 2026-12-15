@@ -48,8 +48,8 @@
         <input type="hidden" name="meta_required" value="name,email">
         <input type="hidden" name="meta_tooltip" value="">
       <div class="form-row">
-        <div class="form-field"><label for="jta-fname">First name</label><input type="text" id="jta-fname" name="name" placeholder="John" autocomplete="given-name"></div>
-        <div class="form-field"><label for="jta-email">Email address</label><input type="email" id="jta-email" name="email" placeholder="john@example.com" autocomplete="email" required></div>
+        <div class="form-field"><label for="jta-fname">First name</label><input type="text" id="jta-fname" name="name" placeholder="John" autocomplete="given-name" maxlength="64" pattern=".*\S.*" required></div>
+        <div class="form-field"><label for="jta-email">Email address</label><input type="email" id="jta-email" name="email" placeholder="john@example.com" autocomplete="email" maxlength="254" required></div>
       </div>
       <button type="submit" class="btn btn-block">Send me the letter</button>
     </form>
@@ -57,9 +57,9 @@
   </div>
 
   <div class="stats three">
-    <div><span class="stat-n" data-count="360" data-suffix="+">360+</span><span class="stat-l">readers every Friday</span></div>
+    <div><span class="stat-n" data-count="392">392</span><span class="stat-l">readers every Friday</span></div>
     <div><span class="stat-n" data-count="59.8" data-suffix="%">59.8%</span><span class="stat-l">average open rate</span></div>
-    <div><span class="stat-n" data-count="55">55</span><span class="stat-l">letters since October 2025</span></div>
+    <div><span class="stat-n" data-count="55" data-suffix="+">55+</span><span class="stat-l">letters since October 2025</span></div>
   </div>
 
   <div class="block prose reveal">

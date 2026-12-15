@@ -1,0 +1,91 @@
+/* Friday letter and quiz */
+.letter-page{--leaf:#19352c;display:flex;flex-direction:column;min-height:100vh}
+.letter-page header{border-bottom:1px solid var(--hair)}
+.letter-page main{flex:1}
+.letter-page .end{margin:0;padding-top:2.25rem;border:0}
+.letter-page footer{padding:0}
+.letter-page .smallprint{margin:1.7rem 0 0;padding:1.35rem 0}
+.letter-feature{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(3rem,7vw,9rem);align-items:center;padding:clamp(3rem,6vw,7rem) 0}
+.letter-main{max-width:43rem}
+.letter-main .eyebrow,.edition .eyebrow{color:var(--rust)}
+.letter-main h1{white-space:normal;line-height:1.02;font-size:clamp(3.6rem,6.2vw,6.85rem);margin:.9rem 0 1.4rem}
+.letter-main h1 em{color:var(--leaf);font-size:1.19em}
+.letter-main>p{font-size:clamp(1.05rem,1.29vw,1.3rem);max-width:32em;line-height:1.55;letter-spacing:-.012em}
+.letter-main p+p{margin-top:1rem}
+.letter-main .signup{margin-top:1.5rem;border:1px solid #b9c2b9}
+.letter-main .note{color:#4d5d51;font-size:.92rem;line-height:1.5;margin:1rem 0;display:block}
+.letter-main .note .link{display:inline-block}
+.letter-main .signoff{margin:1.35rem 0 .2rem}
+.letter-main .signed{display:block;font:3.8rem/1 Sign,cursive;transform:rotate(-5deg);width:fit-content}
+.letter-main .signed+span{font-size:.9rem;color:var(--mute)}
+.letter-pic{align-self:stretch;position:relative;min-height:26rem;max-height:41rem;background:#213d32;isolation:isolate;overflow:hidden;border-radius:1.5rem}
+.letter-pic>img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;object-position:30% 30%;z-index:-1}
+.letter-pic .portrait{transform:scaleX(-1);object-position:23% 18%}
+.letter-pic figcaption{position:absolute;inset:auto 0 0;padding:5.5rem 2rem 1.65rem;background:linear-gradient(transparent,#0b2219d9);color:white;font-size:1rem}
+.letter-pic figcaption em{font-size:2rem;display:block;margin-bottom:.35rem;line-height:1.1}
+.letter-page figure{margin:0}
+.letter-main .steps{list-style:none;counter-reset:step;margin:1.4rem 0;padding:0;max-width:38rem}
+.steps li{counter-increment:step;position:relative;padding:.84rem 0 .84rem 3.28rem;border-top:1px solid var(--hair);font-size:1.01rem}
+.steps li:before{content:counter(step);position:absolute;top:.92rem;left:0;background:#ffe7d8;color:#843919;width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.steps strong{display:block;font-size:1.07rem}
+.letter-main .cta-set{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:1.5rem 0}
+.letter-main .link{overflow-wrap:anywhere}
+.issue-tease{border-top:1px solid var(--hair);padding:2.5rem 0 3.6rem;display:grid;grid-template-columns:.65fr 1.35fr;gap:2rem}
+.issue-tease h2{font-size:clamp(1.9rem,3.2vw,3.3rem);margin:.4rem 0 1rem}
+.issue-tease p{max-width:48em;margin:1rem 0;font-size:1.1rem}
+.issue-tease time{color:var(--mute);margin-top:.6rem;display:block}
+.letter-main details{margin-top:1.1rem;border-top:1px solid var(--hair);padding:1rem 0}
+.letter-main summary{font-weight:700;cursor:pointer}
+.letter-main details p{margin-top:.6rem}
+.post-guide{display:grid;place-items:center;background:linear-gradient(142deg,#2d5647,#12271f);padding:3rem 10%}
+.post-guide>img{position:static;transform:rotate(-5deg);object-fit:contain;z-index:auto;max-height:30rem;border-radius:.9rem;box-shadow:0 22px 38px #0004;height:auto}
+.locked-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .6rem;margin:.4rem 0 1.25rem}
+.lock-row{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;background:#f5f2eb;border-radius:.7rem;font-weight:600;font-size:.93rem}
+.lock-mark{margin-left:auto;color:#60736b}
+.lock-mark svg{width:1rem;height:1rem}
+.unlock-panel{background:#17392f;color:white;border-radius:1rem;padding:1.3rem 1.4rem}
+.unlock-panel h3{margin:0 0 .4rem;font-size:1.55rem;line-height:1.07;letter-spacing:-.04em}
+.unlock-panel p{font-size:1rem;line-height:1.44;margin:0 0 .85rem}
+.unlock-panel .gate-status{font-size:.86rem;color:#e1e9e6;margin:.82rem 0 0}
+.unlock-panel .signup{display:grid;max-width:none;grid-template-columns:1fr 1.45fr;border-radius:1rem;gap:.25rem 0}
+.unlock-panel .signup .button{grid-column:1/-1;border-radius:.8rem;padding:.9rem}
+.unlock-panel .signup .button:disabled{opacity:.8;cursor:wait}
+#questions .unlock-panel .signup input{padding:.76rem}
+#questions .room-link{font-size:.94rem}
+#questions .share-link{width:100%;padding:.6rem;border:1px solid var(--hair);margin-top:.8rem}
+.quiz-receipt{font-size:.94rem;line-height:1.42;padding:.85rem 1rem;border-radius:.8rem;background:#e9f0e8;margin:1rem 0}
+#questions .result-actions{margin-top:.6rem}
+@media(max-width:1230px){
+.letter-main .signup{display:grid;grid-template-columns:1fr 1.43fr;border-radius:1.1rem}
+.letter-main .signup button{grid-column:1/-1;border-radius:.85rem;margin-top:.28rem}
+}
+@media(max-width:900px){
+.letter-feature{grid-template-columns:1fr;gap:2.2rem;padding:2.5rem 0}
+.letter-main{max-width:100%}
+.letter-main h1{font-size:clamp(3.2rem,10.9vw,5rem)}
+.letter-main h1 br{display:none}
+.letter-main h1 em{display:block}
+.letter-pic{min-height:0;aspect-ratio:1.48}
+.letter-pic .portrait{object-position:23% 14%}
+.letter-pic figcaption{padding:4rem 1.1rem 1rem;font-size:.86rem}
+.letter-pic figcaption em{font-size:1.65rem}
+.issue-tease{grid-template-columns:1fr;gap:.55rem}
+.post-guide{padding:1.3rem;aspect-ratio:1.3}
+.post-guide>img{height:100%;max-height:48vw;width:auto}
+}
+@media(max-width:600px){
+.letter-main .cta-set .button{flex:1 1 auto}
+.locked-grid{grid-template-columns:1fr;gap:.25rem;margin-bottom:.85rem}
+.lock-row{font-size:.9rem;padding:.33rem .7rem}
+#questions .scoreline{font-size:.95rem;margin:.86rem 0}
+.unlock-panel{padding:1rem}
+.unlock-panel p{font-size:.92rem}
+.unlock-panel h3{font-size:1.3rem}
+.unlock-panel .signup .button{font-size:.93rem}
+.unlock-panel .signup{grid-template-columns:1fr}
+.unlock-panel .namefield:after{display:none}
+.unlock-panel .signup label:first-child{border-bottom:1px solid var(--hair)}
+}
+.letter-main .note .link{color:var(--rust);text-underline-offset:.18em}
+.letter-main .note .link:hover{color:var(--leaf)}
+.letter-main .signup{scroll-margin-top:1rem}

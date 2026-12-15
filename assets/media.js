@@ -1,0 +1,77 @@
+const media = {
+  "videos": [
+    {
+      "id": "E4QRfUSMe20",
+      "title": "Full State Pension With Only 32 Years? DWP Replied",
+      "date": "2026-12-14",
+      "length": "13:02"
+    },
+    {
+      "id": "UnhLe0IIlLc",
+      "title": "Getting on the Plane Didn't End My UK Tax",
+      "date": "2026-12-07",
+      "length": "13:31"
+    },
+    {
+      "id": "vQHMgwtzfKo",
+      "title": "A Day in Bali for £42, but I Respect Your Time",
+      "date": "2026-12-01",
+      "length": "1:02"
+    },
+    {
+      "id": "g37vPvWsg-Q",
+      "title": "What Does a Sunday Roast Cost in Bali?",
+      "date": "2026-11-29",
+      "length": "12:10"
+    },
+    {
+      "id": "LzOOUkZ2j5I",
+      "title": "The Real Cost of Flying to Bali It Wasn’t £1,160",
+      "date": "2026-11-26",
+      "length": "9:47"
+    },
+    {
+      "id": "un08H5Oby0A",
+      "title": "The Reality of My YouTube Earnings in September",
+      "date": "2026-11-19",
+      "length": "13:00"
+    }
+  ],
+  "episodes": [
+    {
+      "title": "My World Is Getting Smaller. And I'm Okay With That.",
+      "date": "2026-12-08",
+      "duration": 1797,
+      "url": "https://anchor.fm/s/112867974/podcast/play/130773626/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-6%2F2c74b72c-5467-efda-dd14-66728acee492.mp3",
+      "apple": "https://podcasts.apple.com/gb/podcast/my-world-is-getting-smaller-and-im-okay-with-that/id1896755899?i=1000806330630"
+    },
+    {
+      "title": "Two Years Since Redundancy. Was It Worth It?",
+      "date": "2026-11-24",
+      "duration": 1824,
+      "url": "https://anchor.fm/s/112867974/podcast/play/130009072/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-24%2Fa12af2f3-b6b4-2762-af56-61e9ad6be1ef.mp3",
+      "apple": "https://podcasts.apple.com/gb/podcast/two-years-since-redundancy-was-it-worth-it/id1896755899?i=1000803753862"
+    },
+    {
+      "title": "I Think I've Taken Budget Travel Too Far",
+      "date": "2026-11-13",
+      "duration": 1364,
+      "url": "https://anchor.fm/s/112867974/podcast/play/129367122/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-13%2F938e8334-5fac-2bb7-fde6-55cc6ee929cd.mp3",
+      "apple": "https://podcasts.apple.com/gb/podcast/i-think-ive-taken-budget-travel-too-far/id1896755899?i=1000801697129"
+    },
+    {
+      "title": "After Everything, I Think I'm Ready to Slow Down",
+      "date": "2026-10-30",
+      "duration": 1647,
+      "url": "https://anchor.fm/s/112867974/podcast/play/128397160/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-9-30%2Fad3d87bd-c8f7-b79f-add6-2d476e8930d5.mp3",
+      "apple": "https://podcasts.apple.com/gb/podcast/after-everything-i-think-im-ready-to-slow-down/id1896755899?i=1000798829225"
+    },
+    {
+      "title": "The Fine Line Between Rest and Drift",
+      "date": "2026-08-27",
+      "duration": 897,
+      "url": "https://anchor.fm/s/112867974/podcast/play/124803457/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-27%2F0f0424dd-d7dc-9ca5-0d96-4057426507f7.mp3",
+      "apple": "https://podcasts.apple.com/gb/podcast/the-fine-line-between-rest-and-drift/id1896755899?i=1000786254937"
+    }
+  ]
+};

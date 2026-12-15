@@ -1,0 +1,40 @@
+name: Update videos and Second Wind
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/media.yml']
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: public-media
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: refresh
+        run: python3 assets/_refresh.py
+      - name: Publish changed media
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          file=assets/media.js
+          if git diff --quiet -- "$file"; then exit 0; fi
+          node --check "$file"
+          gh api "repos/$GITHUB_REPOSITORY/contents/$file" -X PUT \
+            -f branch=main -f message='Refresh videos and Second Wind' \
+            -f sha="$(git rev-parse HEAD:$file)" -f content="$(base64 -w0 "$file")" --silent
+          gh api "repos/$GITHUB_REPOSITORY/pages/builds" -X POST --silent
+      - name: Flag unavailable feeds
+        if: steps.refresh.outputs.stale != ''
+        run: exit 1

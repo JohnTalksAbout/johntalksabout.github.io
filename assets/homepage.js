@@ -74,6 +74,38 @@ function animateStats(){
 if(Number.isInteger(media.episodeCount))$('#num-mic').textContent=media.episodeCount;
 animateStats();
 
+// Advance the plane's tail and the dashes together in SVG coordinates.
+function flyHeadline(){
+  const route = document.getElementById('flight-route');
+  const plane = document.getElementById('flight-plane');
+  if (!route || !plane || !motion.matches || !route.getPointAtLength) return;
+  const length = route.getTotalLength();
+  if (!length) return;
+  const [dash, gap] = route.getAttribute('stroke-dasharray').split(' ').map(Number);
+  const cycle = dash + gap;
+  const start = performance.now() + 380;
+  function paint(now){
+    const t = motion.matches ? Math.min(1, Math.max(0, (now - start) / 1650)) : 1;
+    const distance = length * t * t * (3 - 2 * t);
+    const tail = route.getPointAtLength(distance);
+    const a = route.getPointAtLength(Math.max(0, distance - 2));
+    const b = route.getPointAtLength(Math.min(length, distance + 2));
+    const heading = 90 + Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    plane.setAttribute('transform', 'translate(' + tail.x + ' ' + tail.y + ') rotate(' + heading + ')');
+    plane.setAttribute('opacity', Math.min(1, t * 7));
+    // End the visible pattern at the tail, even where the curve crosses itself.
+    if (t < 1) {
+      const dashes = (dash + ' ' + gap + ' ').repeat(Math.floor(distance / cycle));
+      route.setAttribute('stroke-dasharray', dashes + Math.min(distance % cycle, dash) + ' ' + length);
+      requestAnimationFrame(paint);
+    } else {
+      route.setAttribute('stroke-dasharray', dash + ' ' + gap);
+    }
+  }
+  paint(performance.now());
+}
+flyHeadline();
+
 function showDialog(modal){
   if(!modal.open) modal.showModal();
   modal.scrollTop=0;

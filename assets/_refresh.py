@@ -1,12 +1,17 @@
-"""Refresh only public episode and long-form video data. No credentials needed."""
+"""Refresh public episode and long-form video data; optional YouTube API fallback."""
 import argparse, datetime, email.utils, json, os, re, sys, tempfile, time
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 CHANNEL = 'UCWu31WO9uuyWJc2DlSvS_tw'
-YOUTUBE = 'https://www.youtube.com/feeds/videos.xml?playlist_id=UULF'+CHANNEL[2:]
+LONGFORM = 'UULF'+CHANNEL[2:]
+YOUTUBE = 'https://www.youtube.com/feeds/videos.xml?playlist_id='+LONGFORM
+WORKER = 'https://jta-media.john-aff.workers.dev/media.json'
+API = 'https://youtube.googleapis.com/youtube/v3/'
+WORKER_MAX_AGE = datetime.timedelta(minutes=45)
 PODCAST = 'https://anchor.fm/s/112867974/podcast/rss'
 APPLE = 'https://podcasts.apple.com/gb/podcast/second-wind/id1896755899'
 
@@ -29,18 +34,149 @@ def duration(value):
     if not 0<n<86400:raise ValueError('Unexpected duration')
     return n
 
+class VideoSourceError(ValueError):
+    """A safe, locally authored validation error suitable for logs."""
+
+def video_row(old, vid, title, published, length=None):
+    if not isinstance(vid, str) or not re.fullmatch(r'[a-zA-Z0-9_-]{11}',vid):
+        raise VideoSourceError('Bad ID')
+    if not isinstance(title, str):
+        raise VideoSourceError('Invalid title')
+    prev=next((v for v in old if v['id']==vid),{})
+    item=dict(id=vid,title=title.strip(),date=str(datetime.date.fromisoformat(published)),
+              length=prev.get('length','') if length is None else length)
+    if not (ROOT/(vid+'.webp')).is_file():item['thumbnail']='https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg'
+    return item
+
 def videos(old,feed):
-    if feed.findtext('{*}channelId')!=CHANNEL:raise ValueError('Wrong channel')
-    rows=[]
-    for e in feed.findall('{*}entry')[:6]:
-        vid=e.findtext('{*}videoId','')
-        if not re.fullmatch(r'[a-zA-Z0-9_-]{11}',vid):raise ValueError('Bad ID')
-        prev=next((v for v in old if v['id']==vid),{})
-        published=datetime.date.fromisoformat(e.findtext('{*}published')[:10])
-        item=dict(id=vid,title=e.findtext('{*}title','').strip(),date=str(published),length=prev.get('length',''))
-        if not (ROOT/(vid+'.webp')).is_file():item['thumbnail']='https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg'
-        rows.append(item)
+    if feed.findtext('{*}channelId')!=CHANNEL:raise VideoSourceError('Wrong channel')
+    playlist=feed.findtext('{*}playlistId')
+    if playlist is not None and playlist!=LONGFORM:raise VideoSourceError('Wrong playlist')
+    return [video_row(old,e.findtext('{*}videoId',''),e.findtext('{*}title',''),
+                      e.findtext('{*}published')[:10]) for e in feed.findall('{*}entry')[:6]]
+
+def validate_videos(old, rows):
+    if len(rows)!=6 or len({v['id'] for v in rows})!=6:
+        raise VideoSourceError('Incomplete or duplicate video feed')
+    if any(not v['title'] or len(v['title'])>400 for v in rows):
+        raise VideoSourceError('Invalid title')
+    dates=[datetime.date.fromisoformat(v['date']) for v in rows]
+    if dates!=sorted(dates,reverse=True):
+        raise VideoSourceError('Unordered video feed')
+    if dates[0]<datetime.date.fromisoformat(old[0]['date']):
+        raise VideoSourceError('Older feed')
+    if dates[0]>datetime.date.today()+datetime.timedelta(days=1):
+        raise VideoSourceError('Future release')
     return rows
+
+def getjson(url, api_key=None):
+    req=Request(url,headers={'User-Agent':'JohnTalksAbout/1.2 feed refresh','Accept':'application/json'})
+    if api_key:
+        # urllib will not forward an unredirected header to a redirect target.
+        req.add_unredirected_header('X-Goog-Api-Key',api_key)
+    with urlopen(req,timeout=15) as response:
+        final=urlparse(response.geturl())
+        if final.scheme!='https' or final.netloc!=urlparse(url).netloc:
+            raise VideoSourceError('Unexpected JSON response origin')
+        raw=response.read(2000001)
+        if len(raw)>2000000:raise VideoSourceError('Oversized JSON response')
+        data=json.loads(raw)
+    if not isinstance(data,dict):raise VideoSourceError('Invalid JSON response')
+    return data
+
+def timestamp(value):
+    dt=datetime.datetime.fromisoformat(value.replace('Z','+00:00'))
+    if dt.tzinfo is None:raise VideoSourceError('Missing timezone')
+    return dt.astimezone(datetime.timezone.utc)
+
+def worker_videos(old, confirmed=False):
+    data=getjson(WORKER)
+    now=datetime.datetime.now(datetime.timezone.utc)
+    checked=timestamp(data['checkedAt'])
+    youtube=timestamp(data['youtube'])
+    if data.get('failures')!=[] or youtube>checked or any(
+            not now-WORKER_MAX_AGE<=stamp<=now+datetime.timedelta(minutes=5)
+            for stamp in (checked,youtube)):
+        raise VideoSourceError('Worker video refresh is stale or failed')
+    items=data['videos']
+    if not isinstance(items,list) or len(items)!=6:
+        raise VideoSourceError('Incomplete Worker video feed')
+    # The deployed Worker currently has no playlist/provenance marker. Until
+    # its long-form-only upstream has been audited, it can confirm existing
+    # IDs but must not introduce unverified new IDs (potential Shorts).
+    known={v['id'] for v in old}
+    if not confirmed and any(v['id'] not in known for v in items):
+        raise VideoSourceError('Worker contains new IDs; confirm its long-form source first')
+    return [video_row(old,v['id'],v['title'],v['date']) for v in items]
+
+def api_length(value):
+    match=re.fullmatch(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?',value)
+    if not match:raise VideoSourceError('Bad video duration')
+    h,m,s=(int(x or 0) for x in match.groups())
+    total=h*3600+m*60+s
+    if not total:raise VideoSourceError('Bad video duration')
+    h,rest=divmod(total,3600)
+    m,s=divmod(rest,60)
+    return f'{h}:{m:02d}:{s:02d}' if h else f'{m}:{s:02d}'
+
+def api_videos(old, key, playlist=LONGFORM):
+    # Only a long-form playlist, never the all-uploads (UU) or Shorts (UUSH)
+    # playlist. A PL... override must be explicitly curated by the owner.
+    if playlist!=LONGFORM and not re.fullmatch(r'PL[A-Za-z0-9_-]+',playlist):
+        raise VideoSourceError('Not an approved long-form playlist ID')
+    query=urlencode(dict(part='snippet,contentDetails',playlistId=playlist,maxResults=50))
+    entries=getjson(API+'playlistItems?'+query,key)['items']
+    if not isinstance(entries,list) or not 6<=len(entries)<=50:
+        raise VideoSourceError('Incomplete API playlist')
+    ids=[]
+    for entry in entries:
+        if entry['snippet']['playlistId']!=playlist:
+            raise VideoSourceError('Wrong API playlist')
+        vid=entry['contentDetails']['videoId']
+        if not re.fullmatch(r'[a-zA-Z0-9_-]{11}',vid):raise VideoSourceError('Bad API video ID')
+        ids.append(vid)
+    if len(set(ids))!=len(ids):raise VideoSourceError('Duplicate API playlist ID')
+    query=urlencode(dict(part='snippet,contentDetails,status',id=','.join(ids)))
+    entries=getjson(API+'videos?'+query,key)['items']
+    if not isinstance(entries,list):raise VideoSourceError('Invalid API videos')
+    returned=[entry['id'] for entry in entries]
+    if len(returned)!=len(set(returned)) or set(returned)!=set(ids):
+        raise VideoSourceError('Incomplete or unexpected API videos')
+    rows=[]
+    for entry in entries:
+        snippet=entry['snippet']
+        if snippet['channelId']!=CHANNEL:
+            raise VideoSourceError('Wrong API channel')
+        if entry['status']['privacyStatus']!='public' or snippet['liveBroadcastContent'] in ('live','upcoming'):
+            continue
+        published=timestamp(snippet['publishedAt'])
+        rows.append((published,video_row(old,entry['id'],snippet['title'],published.date().isoformat(),
+                                       api_length(entry['contentDetails']['duration']))))
+    rows.sort(key=lambda x:x[0],reverse=True)
+    return [row for _,row in rows[:6]]
+
+def warn_source(source, exc):
+    # Never log remote error bodies, URLs, credentials or arbitrary data.
+    hint=f' HTTP {exc.code}' if isinstance(exc,HTTPError) else ''
+    if isinstance(exc,VideoSourceError):hint=': '+str(exc)
+    print(f'YouTube {source} unavailable: {type(exc).__name__}{hint}',file=sys.stderr)
+
+def refresh_videos(old, fixtures=None):
+    if fixtures is not None:  # Fixture mode must never touch the network.
+        return validate_videos(old,videos(old,getxml(YOUTUBE,fixtures/'longform.xml'))),'RSS fixture'
+    sources=[('RSS',lambda: videos(old,getxml(YOUTUBE,None)))]
+    key=os.environ.get('YOUTUBE_API_KEY','').strip()
+    if key:
+        playlist=os.environ.get('YOUTUBE_LONGFORM_PLAYLIST_ID','').strip() or LONGFORM
+        sources.append(('Data API',lambda: api_videos(old,key,playlist)))
+    confirmed=os.environ.get('JTA_WORKER_LONGFORM_CONFIRMED','').lower()=='true'
+    sources.append(('Cloudflare Worker',lambda: worker_videos(old,confirmed)))
+    for name, fetch in sources:
+        try:
+            return validate_videos(old,fetch()),name
+        except Exception as exc:
+            warn_source(name,exc)
+    raise VideoSourceError('No trustworthy fresh long-form source')
 
 def episodes(old,feed):
     if (feed.findtext('channel/title') or '').strip().upper()!='SECOND WIND':raise ValueError('Wrong show')
@@ -63,9 +199,12 @@ def refresh(path,fixtures=None,check=False):
     issues=[]
     for section,url,xml,key,minimum in [('videos',YOUTUBE,'longform.xml','id',6),('episodes',PODCAST,'podcast.xml','url',5)]:
         try:
-            feed=getxml(url,fixtures/xml if fixtures else None)
-            if section=='videos':rows=videos(old[section],feed)
-            else:rows,count=episodes(old[section],feed)
+            if section=='videos':
+                rows,source=refresh_videos(old[section],fixtures)
+                print('Video source:',source)
+            else:
+                feed=getxml(url,fixtures/xml if fixtures else None)
+                rows,count=episodes(old[section],feed)
             if len(rows)<minimum or len(set(r[key] for r in rows))!=len(rows):raise ValueError('Incomplete or duplicate feed')
             if any(not v['title'] or len(v['title'])>400 for v in rows):raise ValueError('Invalid title')
             if rows[0]['date']<old[section][0]['date']:raise ValueError('Older feed')

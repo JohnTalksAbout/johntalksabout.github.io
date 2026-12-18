@@ -24,7 +24,7 @@ function photoCard(i){
   cache.set(i,c);return c;
 }
 journey.forEach((stop,i)=>{
-  const b=make('button','stop',stop.short);b.setAttribute('aria-label',stop.place+', '+stop.date);b.onclick=()=>flip(i);stops.append(b);
+  const b=make('button','stop',stop.short);b.setAttribute('aria-label',(stop.place.includes(stop.short)?stop.place:stop.short+' · '+stop.place)+', '+stop.date);b.onclick=()=>flip(i);stops.append(b);
 });
 function flip(next,initial=false){
   const n=journey.length;

@@ -167,7 +167,7 @@ function resultHeader(overall){
   const ring=make('div','ring-score',overall+'%');
   ring.style.setProperty('--pct',overall+'%');
   const head=make('div','qtopic');
-  head.append(make('span','','20 of 20 answered'),make('h2','',overall>=80?'You’ve done the thinking.':overall>=50?'A plan is taking shape.':'Start with one question.'));
+  head.append(make('span','','Your overall score'),make('h2','',overall>=80?'You’ve done the thinking.':overall>=50?'A plan is taking shape.':'Start with one question.'));
   summary.append(ring,head);
   return summary;
 }
@@ -186,15 +186,15 @@ function showGate(overall){
     lock.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="sr">Locked</span>';
     row.append(lock);locked.append(row);
   }
-  const intro=make('p','scoreline','Your score reflects how much you’ve thought through. See where you’re ready and what’s worth a second look.');
+  const intro=make('p','scoreline','Your score reflects how much of the move you’ve thought through. Here’s what it covers.');
   const panel=make('div','unlock-panel');
-  panel.append(make('h3','','Get your five scores'),make('p','','Join my free Friday letter to unlock your breakdown and a practical next step for each topic.'));
+  panel.append(make('h3','','Unlock your five topic scores'),make('p','','Join my free Friday letter to see where you’re ready and one thing to try for each topic.'));
   const f=$('.lead .signup').cloneNode(true);
   f.dataset.placement='quiz';
   for(const name of ['name','email'])f.elements.namedItem(name).value='';
   signups.setup(f,'quiz');
   const submit=$('button',f);submit.textContent='Join free & unlock my results';
-  const status=make('span','','Already a reader? Use the email you signed up with. You can unsubscribe at any time.');
+  const status=make('span','','New here? Check your inbox afterwards to confirm the letter. Already a reader? Use the same email. Unsubscribe anytime.');
   status.setAttribute('role','status');
   const privacy=make('a','privacy-link','Privacy');
   privacy.href='/privacy/';privacy.target='_blank';privacy.rel='noopener';
@@ -235,12 +235,30 @@ function results(){
   if(!['submitted','existing','separate'].includes(report.state))return showGate(overall);
   const low=breakdown.reduce((a,b)=>a.pct<=b.pct?a:b);
   const summary=resultHeader(overall);
-  const note=make('p','quiz-receipt',report.state==='existing'?'Welcome back. Your results are below.':report.state==='separate'?'Finish signing up in the other tab. Check your inbox to confirm if you’re new.':'Your results are ready. If you’re new, check your inbox and confirm your email for the Friday letter and free guide.');
+  const prompts={
+    "why": "How did you know it was time to leave?",
+    "people": "How do you stay close to family when you’re so far away?",
+    "mindset": "What do you do when one of you has a bad week?",
+    "money": "Which bills did you still have to pay back home?",
+    "expectations": "What does an ordinary Tuesday look like for you now?"
+};
+  const existing=report.state==='existing',separate=report.state==='separate';
+  const receipt=make('template');
+  receipt.innerHTML='<div class="inbox-hint'+(existing?' known':'')+'"><span aria-hidden="true">'+(existing?glyph('check'):icon('mail'))+'</span><div>'+
+    (existing?'<strong>Welcome back.</strong> Your five scores are ready.':
+      '<strong>'+(separate?'Finish signing up in the other tab.':'New to the Friday letter?')+'</strong><p>'+(separate?'If you’re new, open ':'Open ')+'<b>“Confirm your subscription”</b> in your inbox and click the link to get my free letter and guide.</p><details><summary>Can’t find the email?</summary>Give it a few minutes, then check Updates, Promotions or Spam. Look for john@johntalksabout.com. If you already get the letter, you’re all set.</details>')+
+    '</div></div>';
+  const note=receipt.content.firstElementChild;
+  const ask=make('template');
+  ask.innerHTML="<aside class=\"ask-note\"><div aria-hidden=\"true\"><svg class=\"icon\" aria-hidden=\"true\" viewBox=\"0 0 32 32\"><path d=\"M5 18C1 6 16 2 23 8c5 4 3 14-8 14l-4-1-6 3 1-6Z\"/><path d=\"M11 13h.1m4 0h.1m4 0h.1\" stroke-width=\"2.8\"/><path d=\"M27 14c4 4 3 9 1 11l1 4-6-2q-6 1-9-2\"/></svg></div><div><h3></h3><p>Bring this question or one of your own to my monthly live chat in The Room on Patreon.</p><a class=\"link ask-link\" target=\"_blank\" rel=\"noopener\" href=\"https://www.patreon.com/cw/JohnTalksAbout/membership\">See paid membership options <svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a></div></aside>";
+  const question=ask.content.firstElementChild;
   const rows=make('div','scores');
   const detail=make('div','detail-note');detail.setAttribute('aria-live','polite');
   function tips(k){
     const topic=themes[k],pct=breakdown.find(s=>s.k===k).pct;
     detail.replaceChildren(make('strong','',topic[0]),make('p','',CAT_LINES[k][pct>=67?'high':pct>=34?'mid':'low']),make('p','',topic[3]));
+    $('p:last-child',detail).prepend(make('b','','Try this '));
+    $('h3',question).textContent='“'+prompts[k]+'”';
     [...rows.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.area===k)));
   }
   for(const {k,pct} of breakdown){
@@ -260,11 +278,8 @@ function results(){
       else {await navigator.clipboard.writeText(fallback.value);share.textContent='Link copied'}
     }catch(e){if(e.name!=='AbortError'){fallback.hidden=false;fallback.select()}}
   };
-  const room=make('a','button ink room-link','Explore The Room on Patreon');
-  room.href='https://www.patreon.com/cw/JohnTalksAbout';room.target='_blank';room.rel='noopener';
-  const message=make('p','scoreline',overall>=66?'If you’re working through the detail, bring your questions to our monthly conversation in The Room.':overall>=45?'Talk through the gaps in your plan with people who’ve faced the same decisions.':'Take your time. If you’d like to hear how other people got started, join us in The Room.');
   actions.append(share,retryButton());
-  qbody.replaceChildren(summary,note,make('div','count','Choose a topic for a next step'),rows,detail,message,room,actions,fallback);
+  qbody.replaceChildren(summary,note,make('div','count','Choose a topic for a next step'),rows,detail,question,actions,fallback);
   tips(low.k);focusStep();launch.textContent='View your results';
 }
 quiz.addEventListener('keydown',e=>{

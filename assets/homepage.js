@@ -142,6 +142,7 @@ if(entry){
 const issue=$('#issue'),originalIssue=issue.innerHTML;
 function openIssue(which){
   issue.innerHTML=(which==='hmrc')?$('#hmrc-issue').innerHTML:originalIssue;
+  $('#sample .ask-note h3').textContent=which==='hmrc'?'A question about leaving the UK?':'A question about our figures?';
   showDialog($('#sample'));
 }
 $$('[data-sample]').forEach(b=>b.onclick=()=>openIssue(b.hasAttribute('data-november')?'':entry));
@@ -208,7 +209,7 @@ function updatePlayback(){
     const playing=i===active&&!audio.paused;
     b.setAttribute('aria-pressed',playing);
     $('.circle',b).innerHTML=icon(playing?'pause':'play');
-    b.setAttribute('aria-label',(playing?'Pause ':'Play ')+media.episodes[i].title);
+    $('.circle',b).prepend(make('span','sr',playing?'Pause ':'Play '));
   });
   playToggle.title=audio.paused?'Play':'Pause';
   playToggle.setAttribute('aria-label',playToggle.title);

@@ -27,6 +27,7 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YOUTUBE_LONGFORM_PLAYLIST_ID: ${{ vars.YOUTUBE_LONGFORM_PLAYLIST_ID }}
+          # Channel Videos page provides a final fallback during YouTube RSS outages.
           # Verified deployed Worker uses this channel's UULF playlist (2026-12-17).
           JTA_WORKER_LONGFORM_CONFIRMED: 'true'
         run: python3 assets/_refresh.py

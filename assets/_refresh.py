@@ -161,6 +161,64 @@ def warn_source(source, exc):
     if isinstance(exc,VideoSourceError):hint=': '+str(exc)
     print(f'YouTube {source} unavailable: {type(exc).__name__}{hint}',file=sys.stderr)
 
+
+def youtube_page(url, pattern):
+    req=Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; JohnTalksAbout/1.0)','Accept':'text/html','Accept-Language':'en-US,en;q=0.9'})
+    with urlopen(req,timeout=15) as response:
+        final=urlparse(response.geturl())
+        if final.scheme!='https' or final.hostname!='www.youtube.com':
+            raise VideoSourceError('Unexpected YouTube origin')
+        raw=response.read(5000001)
+    if len(raw)>5000000:raise VideoSourceError('Oversized YouTube page')
+    match=re.search(pattern,raw.decode('utf-8'))
+    if not match:raise VideoSourceError('YouTube page data unavailable')
+    return json.loads(match.group(1))
+
+def channel_page_videos(old):
+    # The Videos tab excludes the channel's separate Shorts and Live tabs.
+    data=youtube_page('https://www.youtube.com/@JohnTalksUK/videos',
+                      r'var ytInitialData = (\{.*?\});</script>')
+    if data.get('metadata',{}).get('channelMetadataRenderer',{}).get('externalId')!=CHANNEL:
+        raise VideoSourceError('Wrong channel page')
+    tabs=data['contents']['twoColumnBrowseResultsRenderer']['tabs']
+    selected=[t['tabRenderer'] for t in tabs if t.get('tabRenderer',{}).get('selected')]
+    if len(selected)!=1 or not selected[0]['endpoint']['commandMetadata']['webCommandMetadata']['url'].endswith('/videos'):
+        raise VideoSourceError('Wrong channel tab')
+    ids=[]
+    def walk(node):
+        if isinstance(node,dict):
+            item=node.get('lockupViewModel')
+            if isinstance(item,dict) and item.get('contentType')=='LOCKUP_CONTENT_TYPE_VIDEO':
+                vid=item.get('contentId','')
+                if re.fullmatch(r'[a-zA-Z0-9_-]{11}',vid) and vid not in ids:ids.append(vid)
+                return
+            item=node.get('videoRenderer')
+            if isinstance(item,dict):
+                vid=item.get('videoId','')
+                if re.fullmatch(r'[a-zA-Z0-9_-]{11}',vid) and vid not in ids:ids.append(vid)
+                return
+            for value in node.values():walk(value)
+        elif isinstance(node,list):
+            for value in node:walk(value)
+    walk(selected[0].get('content',{}))
+    if len(ids)<6:raise VideoSourceError('Incomplete channel page')
+    known={v['id']:v for v in old}
+    rows=[]
+    for vid in ids[:6]:
+        if vid in known:
+            rows.append(known[vid])
+            continue
+        player=youtube_page('https://www.youtube.com/watch?v='+vid,
+                            r'var ytInitialPlayerResponse = (\{.*?\});')
+        details=player.get('videoDetails',{})
+        meta=player.get('microformat',{}).get('playerMicroformatRenderer',{})
+        if details.get('videoId')!=vid or details.get('channelId')!=CHANNEL or details.get('isLiveContent') or meta.get('isUnlisted'):
+            raise VideoSourceError('Unverified channel video')
+        published=timestamp(meta['publishDate']).date().isoformat()
+        length=api_length('PT'+str(int(details['lengthSeconds']))+'S')
+        rows.append(video_row(old,vid,details['title'],published,length))
+    return rows
+
 def refresh_videos(old, fixtures=None):
     if fixtures is not None:  # Fixture mode must never touch the network.
         return validate_videos(old,videos(old,getxml(YOUTUBE,fixtures/'longform.xml'))),'RSS fixture'
@@ -171,6 +229,7 @@ def refresh_videos(old, fixtures=None):
         sources.append(('Data API',lambda: api_videos(old,key,playlist)))
     confirmed=os.environ.get('JTA_WORKER_LONGFORM_CONFIRMED','').lower()=='true'
     sources.append(('Cloudflare Worker',lambda: worker_videos(old,confirmed)))
+    sources.append(('Channel Videos page',lambda: channel_page_videos(old)))
     for name, fetch in sources:
         try:
             return validate_videos(old,fetch()),name
@@ -234,3 +293,4 @@ if __name__=='__main__':
     args=p.parse_args()
     errors=refresh(ROOT/'media.js',args.fixtures,args.check)
     if errors and not os.environ.get('GITHUB_OUTPUT'):sys.exit(1)
+

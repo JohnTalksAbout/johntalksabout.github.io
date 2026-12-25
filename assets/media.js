@@ -1,6 +1,13 @@
 const media = {
   "videos": [
     {
+      "id": "bRDP9n6lyOw",
+      "title": "What We Paid for Christmas Dinner in Bali",
+      "date": "2026-12-25",
+      "length": "",
+      "thumbnail": "https://i.ytimg.com/vi/bRDP9n6lyOw/hqdefault.jpg"
+    },
+    {
       "id": "isxC6kc6Qko",
       "title": "Back in Scotland After 2 Years Abroad: Respect to Him",
       "date": "2026-12-21",
@@ -31,12 +38,6 @@ const media = {
       "title": "A Day in Bali for £42, but I Respect Your Time",
       "date": "2026-12-01",
       "length": "1:02"
-    },
-    {
-      "id": "g37vPvWsg-Q",
-      "title": "What Does a Sunday Roast Cost in Bali?",
-      "date": "2026-11-29",
-      "length": "12:10"
     }
   ],
   "episodes": [

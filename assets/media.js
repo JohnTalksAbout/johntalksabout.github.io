@@ -1,6 +1,13 @@
 const media = {
   "videos": [
     {
+      "id": "DVs8GU8x46w",
+      "title": "We Left the UK. What Did a Year Abroad Cost Us?",
+      "date": "2026-12-29",
+      "length": "",
+      "thumbnail": "https://i.ytimg.com/vi/DVs8GU8x46w/hqdefault.jpg"
+    },
+    {
       "id": "bRDP9n6lyOw",
       "title": "What We Paid for Christmas Dinner in Bali",
       "date": "2026-12-25",
@@ -32,12 +39,6 @@ const media = {
       "title": "Getting on the Plane Didn't End My UK Tax",
       "date": "2026-12-07",
       "length": "13:31"
-    },
-    {
-      "id": "vQHMgwtzfKo",
-      "title": "A Day in Bali for £42, but I Respect Your Time",
-      "date": "2026-12-01",
-      "length": "1:02"
     }
   ],
   "episodes": [

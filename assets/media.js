@@ -1,6 +1,13 @@
 const media = {
   "videos": [
     {
+      "id": "VuJJC9wpeFE",
+      "title": "I Set Myself 3 Goals for 2026. I Failed Two of Them",
+      "date": "2026-12-31",
+      "length": "",
+      "thumbnail": "https://i.ytimg.com/vi/VuJJC9wpeFE/hqdefault.jpg"
+    },
+    {
       "id": "DVs8GU8x46w",
       "title": "We Left the UK. What Did a Year Abroad Cost Us?",
       "date": "2026-12-29",
@@ -33,12 +40,6 @@ const media = {
       "title": "Full State Pension With Only 32 Years? DWP Replied",
       "date": "2026-12-14",
       "length": "13:02"
-    },
-    {
-      "id": "UnhLe0IIlLc",
-      "title": "Getting on the Plane Didn't End My UK Tax",
-      "date": "2026-12-07",
-      "length": "13:31"
     }
   ],
   "episodes": [

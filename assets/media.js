@@ -1,6 +1,13 @@
 const media = {
   "videos": [
     {
+      "id": "6pwM_boXFYw",
+      "title": "We Blew the Budget. Then Checked Into a 5-Star Hotel",
+      "date": "2027-01-01",
+      "length": "",
+      "thumbnail": "https://i.ytimg.com/vi/6pwM_boXFYw/hqdefault.jpg"
+    },
+    {
       "id": "VuJJC9wpeFE",
       "title": "I Set Myself 3 Goals for 2026. I Failed Two of Them",
       "date": "2026-12-31",
@@ -34,12 +41,6 @@ const media = {
       "date": "2026-12-18",
       "length": "",
       "thumbnail": "https://i.ytimg.com/vi/94lL3jvmp6Q/hqdefault.jpg"
-    },
-    {
-      "id": "E4QRfUSMe20",
-      "title": "Full State Pension With Only 32 Years? DWP Replied",
-      "date": "2026-12-14",
-      "length": "13:02"
     }
   ],
   "episodes": [
